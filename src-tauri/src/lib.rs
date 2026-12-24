@@ -323,6 +323,10 @@ fn kill_swarm_worker(
     Ok(())
 }
 
+#[tauri::command]
+fn open_releases_page() -> Result<(),String> {
+    std::process::Command::new("rundll32.exe").args(["url.dll,FileProtocolHandler", "https://github.com/kotpers67-spec/swarm-graph/releases"]).spawn().map_err(|e|e.to_string())?; Ok(())
+}
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let default_dir = scanner::default_brain_dir();
@@ -345,6 +349,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            open_releases_page,
             get_brain_dir,
             set_brain_dir,
             list_sessions,

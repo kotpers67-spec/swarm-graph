@@ -1,3 +1,4 @@
+import { TelemetrySettings } from '../TelemetrySettings';
 import { useEffect, useRef } from "react";
 import {
   Check,
@@ -308,6 +309,7 @@ export function SettingsModal({
         </div>
 
         <div className="p-5 space-y-5 overflow-y-auto min-h-0">
+          <TelemetrySettings />
           <section className="space-y-2">
             <label className="text-xs font-semibold block" style={{ color: "var(--text-secondary)" }}>
               Стиль оформления
